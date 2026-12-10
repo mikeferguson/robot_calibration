@@ -15,9 +15,7 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-find_package(tinyxml2_vendor QUIET)
-find_package(TinyXML2)
-
+find_package(tinyxml2 REQUIRED CONFIG)
 find_package(orocos_kdl REQUIRED)
 find_package(ament_cmake REQUIRED)
 find_package(camera_calibration_parsers REQUIRED)
