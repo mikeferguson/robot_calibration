@@ -83,7 +83,8 @@ public:
         return true;
       }
       rclcpp::sleep_for(std::chrono::milliseconds(100));
-      rclcpp::spin_some(node);
+      rclcpp::executors::SingleThreadedExecutor executor;
+      executor.spin_node_some(node);
     }
 
     RCLCPP_WARN(logger, "CameraInfo receive timed out.");

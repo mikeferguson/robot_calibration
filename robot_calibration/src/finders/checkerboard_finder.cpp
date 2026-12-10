@@ -127,7 +127,8 @@ bool CheckerboardFinder<T>::waitForMsg()
       return true;
     }
     rclcpp::sleep_for(std::chrono::milliseconds(10));
-    rclcpp::spin_some(node);
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.spin_node_some(node);
   }
   RCLCPP_ERROR(LOGGER, "Failed to get message");
   return !waiting_;
