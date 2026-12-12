@@ -18,6 +18,7 @@
 // Author: Michael Ferguson
 
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <string>
 #include <map>
