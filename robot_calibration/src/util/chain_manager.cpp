@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022 Michael Ferguson
+ * Copyright (C) 2022-2026 Michael Ferguson
  * Copyright (C) 2014-2016 Fetch Robotics Inc.
  * Copyright (C) 2013-2014 Unbounded Robotics Inc.
  *
@@ -18,6 +18,7 @@
 
 // Author: Michael Ferguson
 
+#include <cmath>
 #include <robot_calibration/util/chain_manager.hpp>
 
 static const rclcpp::Logger LOGGER = rclcpp::get_logger("robot_calibration");
@@ -272,7 +273,7 @@ bool ChainManager::waitToSettle()
       for (size_t j = 0; j < state.name.size(); ++j)
       {
         // Is this joint even a concern?
-        if (fabs(state.velocity[j]) < velocity_threshold_)
+        if (std::fabs(state.velocity[j]) < velocity_threshold_)
           continue;
 
         for (size_t i = 0; i < controllers_.size(); ++i)
