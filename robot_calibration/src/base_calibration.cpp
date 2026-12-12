@@ -133,7 +133,8 @@ bool BaseCalibration::align(double angle, bool verbose)
   {
     RCLCPP_WARN(LOGGER, "Not ready!");
     rclcpp::sleep_for(std::chrono::milliseconds(100));
-    rclcpp::spin_some(this->shared_from_this());
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.spin_node_some(this->shared_from_this());
   }
 
   std::cout << "aligning..." << std::endl;
@@ -152,7 +153,8 @@ bool BaseCalibration::align(double angle, bool verbose)
 
     // Sleep a moment
     rclcpp::sleep_for(std::chrono::milliseconds(20));
-    rclcpp::spin_some(this->shared_from_this());
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.spin_node_some(this->shared_from_this());
 
     // Update error before comparing again
     error = scan_angle_ - angle;
@@ -193,7 +195,8 @@ bool BaseCalibration::spin(double velocity, int rotations, bool verbose)
     }
     sendVelocityCommand(0.0, velocity);
     rclcpp::sleep_for(std::chrono::milliseconds(20));
-    rclcpp::spin_some(this->shared_from_this());
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.spin_node_some(this->shared_from_this());
 
     // Exit if shutting down
     if (!rclcpp::ok())
@@ -245,7 +248,8 @@ bool BaseCalibration::rollout(double velocity, double distance, bool verbose)
     }
     sendVelocityCommand(velocity, 0.0);
     rclcpp::sleep_for(std::chrono::milliseconds(20));
-    rclcpp::spin_some(this->shared_from_this());
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.spin_node_some(this->shared_from_this());
 
     // Exit if shutting down
     if (!rclcpp::ok())

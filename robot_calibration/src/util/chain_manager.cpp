@@ -317,7 +317,8 @@ bool ChainManager::waitToSettle()
       }
     }
 
-    rclcpp::spin_some(node);
+    rclcpp::executors::SingleThreadedExecutor executor;
+    executor.spin_node_some(node);
   }
 
   return true;
