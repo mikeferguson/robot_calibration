@@ -13,7 +13,6 @@ jobs:
         env:
           - {ROS_DISTRO: jazzy, ROS_REPO: main}
           - {ROS_DISTRO: jazzy, ROS_REPO: testing}
-          - {ROS_DISTRO: kilted, ROS_REPO: main}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v1
