@@ -2,6 +2,21 @@
 Changelog for package robot_calibration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Fix lyrical deprecation warnings (`#204 <https://github.com/mikeferguson/robot_calibration/issues/204>`_)
+  * Switch tf2_ros from .h to .hpp
+  * Remove deprecated rclcpp::spin_some
+  * Remove tinyxml2_vendor, replace with tinyxml2
+  * Add find_package(Boost)
+* add lyrical to CI and fix includes (`#205 <https://github.com/mikeferguson/robot_calibration/issues/205>`_)
+* bump cmake version (`#203 <https://github.com/mikeferguson/robot_calibration/issues/203>`_)
+* Parameterize velocity_threshold in ChainManager (`#201 <https://github.com/mikeferguson/robot_calibration/issues/201>`_)
+  Co-authored-by: silviamasiello <silvia.masiello@pal-robotics.com>
+* remove ament_target_dependencies from tests (`#199 <https://github.com/mikeferguson/robot_calibration/issues/199>`_)
+  Also test against rolling-testing so PRs don't break the dev job on the build farm
+* Contributors: Andrew Hoelscher, Michael Ferguson
+
 0.10.1 (2026-01-26)
 -------------------
 * remove ament_target_dependencies (`#197 <https://github.com/mikeferguson/robot_calibration/issues/197>`_)
