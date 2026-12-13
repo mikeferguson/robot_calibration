@@ -2,8 +2,8 @@
 Changelog for package robot_calibration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+0.10.2 (2026-12-13)
+-------------------
 * Fix lyrical deprecation warnings (`#204 <https://github.com/mikeferguson/robot_calibration/issues/204>`_)
   * Switch tf2_ros from .h to .hpp
   * Remove deprecated rclcpp::spin_some
